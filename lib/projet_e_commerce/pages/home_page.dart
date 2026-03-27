@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:projet1/projet_e_commerce/const/images.dart';
+import 'package:projet1/projet_e_commerce/myWidgets/category.dart';
 import 'package:projet1/projet_e_commerce/myWidgets/image_carousel.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 
@@ -37,8 +38,8 @@ class _MyWidgetState extends State<HomePage> {
               enableInfiniteScroll: true,
               reverse: false,
               autoPlay: true,
-              autoPlayInterval: Duration(seconds: 1),
-              autoPlayAnimationDuration: Duration(milliseconds: 500),
+              autoPlayInterval: Duration(seconds: 3),
+              autoPlayAnimationDuration: Duration(milliseconds: 800),
               autoPlayCurve: Curves.fastOutSlowIn,
               enlargeCenterPage: true,
               enlargeFactor: 0.3,
@@ -47,6 +48,32 @@ class _MyWidgetState extends State<HomePage> {
             items: List.generate(listedesimagesCarrousel.length, (i) {
               return ImageCarousel(img: listedesimagesCarrousel[i]);
             }),
+          ),
+          const Padding(
+            padding: EdgeInsets.only(left: 16.0, top: 16.0, bottom: 8.0),
+            child: Text(
+              "Catégories",
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 200,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              itemCount: listedesimagesCategories.length,
+
+              itemBuilder: (context, index) {
+                return Category(
+                  img: listedesimagesCategories[index],
+                  title: listedesTitresimagesCategories[index],
+                );
+              },
+            ),
           ),
         ],
       ),
