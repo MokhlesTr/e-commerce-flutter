@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:projet1/projet_e_commerce/pages/barre_navigation.dart';
-import 'package:projet1/projet_e_commerce/pages/home_page.dart';
 
 void main() {
   runApp(EcommerceApp());
