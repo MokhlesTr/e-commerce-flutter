@@ -6,7 +6,8 @@ import '../myWidgets/product_card.dart';
 import 'product_details.dart';
 
 class ListProduitPage extends StatefulWidget {
-  const ListProduitPage({super.key});
+  final VoidCallback? openDrawer;
+  const ListProduitPage({super.key, this.openDrawer});
 
   @override
   State<ListProduitPage> createState() => _MyWidgetState();
@@ -48,6 +49,10 @@ class _MyWidgetState extends State<ListProduitPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.menu, color: Colors.white),
+          onPressed: () => widget.openDrawer?.call(),
+        ),
         title: Container(
           height: 40,
           decoration: BoxDecoration(
@@ -61,7 +66,7 @@ class _MyWidgetState extends State<ListProduitPage> {
               hintText: "Rechercher un produit...",
               prefixIcon: Icon(Icons.search, color: Colors.grey),
               border: InputBorder.none,
-              contentPadding: EdgeInsets.symmetric(vertical: 10),
+              contentPadding: EdgeInsets.symmetric(vertical: 8),
             ),
           ),
         ),

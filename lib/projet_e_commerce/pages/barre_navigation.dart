@@ -4,6 +4,7 @@ import 'package:projet1/projet_e_commerce/pages/home_page.dart';
 import 'package:projet1/projet_e_commerce/pages/page_user.dart';
 import 'package:projet1/projet_e_commerce/pages/panier.dart';
 import 'package:projet1/projet_e_commerce/pages/produit_list.dart';
+import '../myWidgets/menu.dart';
 
 class BarreNavigationScreen extends StatefulWidget {
   const BarreNavigationScreen({super.key});
@@ -14,18 +15,36 @@ class BarreNavigationScreen extends StatefulWidget {
 
 class _BarreNavigationScreenState extends State<BarreNavigationScreen> {
   int selectedIndex = 0;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
-  List<Widget> listePages = [
-    HomePage(),
-    ListProduitPage(),
-    PanierPage(),
-    FavoriPage(),
-    UserInfoPage(),
-  ];
+  List<Widget> listePages = [];
+
+  @override
+  void initState() {
+    super.initState();
+    listePages = [
+      HomePage(openDrawer: () => _scaffoldKey.currentState?.openDrawer()),
+      ListProduitPage(
+        openDrawer: () => _scaffoldKey.currentState?.openDrawer(),
+      ),
+      PanierPage(),
+      FavoriPage(),
+      UserInfoPage(),
+    ];
+  }
+
+  void onTabSelected(int index) {
+    setState(() {
+      selectedIndex = index;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: listePages[selectedIndex],
+      key: _scaffoldKey,
+      drawer: MenuDrawer(onTabSelected: onTabSelected),
+      body: IndexedStack(index: selectedIndex, children: listePages),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         selectedItemColor: Colors.blue,
@@ -39,14 +58,14 @@ class _BarreNavigationScreenState extends State<BarreNavigationScreen> {
         currentIndex: selectedIndex,
         items: [
           BottomNavigationBarItem(
-            backgroundColor: Colors.blue,
+            backgroundColor: const Color.fromARGB(255, 255, 0, 0),
             icon: Icon(Icons.home),
             label: "Home",
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.search),
             label: "Search",
-            backgroundColor: Colors.blue,
+            backgroundColor: const Color.fromARGB(255, 255, 0, 0),
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.shopping_cart),

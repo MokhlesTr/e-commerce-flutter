@@ -9,10 +9,10 @@ import '../model/product.dart';
 import '../myWidgets/product_card.dart';
 import 'product_details.dart';
 import 'produit_list.dart';
-import '../myWidgets/menu.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final VoidCallback? openDrawer;
+  const HomePage({super.key, this.openDrawer});
 
   @override
   State<HomePage> createState() => _MyWidgetState();
@@ -39,19 +39,30 @@ class _MyWidgetState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      drawer: const MenuDrawer(),
       appBar: AppBar(
-        title: Text("Home"),
-        centerTitle: false,
-        leading: Builder(
-          builder: (context) => IconButton(
-            icon: const Icon(Icons.menu),
-            onPressed: () => Scaffold.of(context).openDrawer(),
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.menu, color: Colors.black),
+          onPressed: () => widget.openDrawer?.call(),
+        ),
+        title: const Text(
+          "Market Place",
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+            fontSize: 20,
           ),
         ),
-        actions: const [Icon(Icons.search), SizedBox(width: 8)],
-        backgroundColor: const Color.fromARGB(255, 6, 191, 237),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.notifications_none, color: Colors.black),
+            onPressed: () {},
+          ),
+          const SizedBox(width: 4),
+        ],
+        backgroundColor: Colors.white,
+        elevation: 2,
+        shadowColor: Colors.black.withOpacity(0.3),
       ),
       body: SingleChildScrollView(
         child: Column(

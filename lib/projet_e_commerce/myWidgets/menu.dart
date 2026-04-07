@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class MenuDrawer extends StatelessWidget {
-  const MenuDrawer({super.key});
+  final Function(int)? onTabSelected;
+  const MenuDrawer({super.key, this.onTabSelected});
 
   @override
   Widget build(BuildContext context) {
@@ -31,24 +32,39 @@ class MenuDrawer extends StatelessWidget {
             title: const Text("Accueil"),
             onTap: () {
               Navigator.pop(context);
+              if (onTabSelected != null) onTabSelected!(0);
             },
           ),
           ListTile(
             leading: const Icon(Icons.shopping_bag_outlined),
-            title: const Text("Mes Commandes"),
-            onTap: () {},
+            title: const Text("Tous les produits"),
+            onTap: () {
+              Navigator.pop(context);
+              if (onTabSelected != null) onTabSelected!(1);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.shopping_cart_outlined),
+            title: const Text("Mon Panier"),
+            onTap: () {
+              Navigator.pop(context);
+              if (onTabSelected != null) onTabSelected!(2);
+            },
           ),
           ListTile(
             leading: const Icon(Icons.favorite_border),
             title: const Text("Favoris"),
-            onTap: () {},
+            onTap: () {
+              Navigator.pop(context);
+              if (onTabSelected != null) onTabSelected!(3);
+            },
           ),
+          const Divider(),
           ListTile(
             leading: const Icon(Icons.settings_outlined),
             title: const Text("Paramètres"),
             onTap: () {},
           ),
-          const Divider(),
           ListTile(
             leading: const Icon(Icons.help_outline),
             title: const Text("Aide & Support"),
