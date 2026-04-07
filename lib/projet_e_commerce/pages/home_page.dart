@@ -39,6 +39,7 @@ class _MyWidgetState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    return Scaffold(
       appBar: AppBar(
         centerTitle: true,
         leading: IconButton(

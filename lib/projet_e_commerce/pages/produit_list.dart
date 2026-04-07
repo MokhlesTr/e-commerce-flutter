@@ -50,13 +50,13 @@ class _MyWidgetState extends State<ListProduitPage> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.menu, color: Colors.white),
+          icon: const Icon(Icons.menu, color: Colors.black),
           onPressed: () => widget.openDrawer?.call(),
         ),
         title: Container(
           height: 40,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Colors.grey[200],
             borderRadius: BorderRadius.circular(20),
           ),
           child: TextField(
@@ -70,8 +70,9 @@ class _MyWidgetState extends State<ListProduitPage> {
             ),
           ),
         ),
-        backgroundColor: const Color.fromARGB(255, 6, 191, 237),
-        elevation: 0,
+        backgroundColor: Colors.white,
+        elevation: 2,
+        shadowColor: Colors.black.withOpacity(0.3),
       ),
       body: products.isEmpty
           ? const Center(child: CircularProgressIndicator())
